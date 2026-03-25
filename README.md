@@ -2,6 +2,16 @@
 
 Terminal chat app scaffolded as a Bun monorepo with separate `web` and `server` workspaces.
 
+## Screenshots
+
+### Home
+
+![Shell Chat home screen](./docs/screenshots/home-screen.png)
+
+### Private Chat
+
+![Shell Chat private chat screen](./docs/screenshots/private-chat.png)
+
 ## Project Layout
 
 ```text
