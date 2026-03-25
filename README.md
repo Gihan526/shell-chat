@@ -1,26 +1,44 @@
-# React + TanStack Router (File-Based)
+# shell-chat
 
-An [OpenTUI](https://opentui.com) example using React with [TanStack Router](https://tanstack.com/router) using file-based routing.
+Terminal chat app scaffolded as a Bun monorepo with separate `web` and `server` workspaces.
 
-## Quick Start
+## Project Layout
 
-```bash
-bunx create-tui@latest -t msmps/opentui-examples/react/tanstack-router-file-based
+```text
+web/
+  src/         # terminal UI app and TanStack file-based routes
+server/
+  server.ts    # backend HTTP API entry
 ```
 
-Or if you've already cloned this template:
+## Run
 
 ```bash
 bun install
-bun dev
+```
+
+Client only:
+
+```bash
+bun run dev:web
+```
+
+Server only:
+
+```bash
+bun run dev:server
+```
+
+Run both in one terminal:
+
+```bash
+bun run dev:all
 ```
 
 ## Route Generation
 
-Routes are auto-generated from the `src/routes/` directory. To manually regenerate:
+Routes are generated from `web/src/routes/`:
 
 ```bash
-bun run generate-routes
+bun --cwd web run generate-routes
 ```
-
-This project was created using `bun create tui`. [create-tui](https://git.new/create-tui) is the easiest way to get started with OpenTUI.

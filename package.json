@@ -1,24 +1,14 @@
 {
   "name": "shell-chat",
-  "module": "src/index.tsx",
-  "type": "module",
   "private": true,
+  "workspaces": [
+    "web",
+    "server"
+  ],
   "scripts": {
-    "generate-routes": "tsr generate",
-    "watch-routes": "tsr watch",
-    "dev": "bun run generate-routes && bun run --watch src/index.tsx"
+    "dev:web": "cd web && bun run dev",
+    "dev:server": "cd server && bun run dev",
+    "dev:all": "bun run dev:server > .server.log 2>&1 & bun run dev:web"
   },
-  "devDependencies": {
-    "@tanstack/router-cli": "^1.141.7",
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  },
-  "dependencies": {
-    "@opentui/core": "^0.1.61",
-    "@opentui/react": "^0.1.61",
-    "@tanstack/react-router": "^1.141.6",
-    "react": "^19.2.3"
-  }
+  "devDependencies": {}
 }

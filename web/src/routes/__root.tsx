@@ -27,24 +27,20 @@ function NotFound() {
   );
 }
 
-// Root layout component with navigation
 function RootLayout() {
   const router = useRouter();
   const renderer = useRenderer();
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
 
-  // Handle keyboard navigation
+  // Keep app-level shortcuts in one place so every screen behaves the same.
   useKeyboard((event: KeyEvent) => {
     if (event.name === "1") router.navigate({ to: "/" });
-    if (event.name === "2") router.navigate({ to: "/about" });
-    if (event.name === "3") router.navigate({ to: "/settings" });
     if (event.name === "q") renderer.destroy();
   });
 
   return (
     <box flexDirection="column" flexGrow={1}>
-      {/* Header */}
       <box
         flexDirection="row"
         justifyContent="space-between"
@@ -54,17 +50,15 @@ function RootLayout() {
         border={["bottom"]}
       >
         <text attributes={TextAttributes.BOLD}>
-          TanStack Router File-Based Demo
+          shell chat
         </text>
         <text attributes={TextAttributes.DIM}>Current: {currentPath}</text>
       </box>
 
-      {/* Main content area */}
       <box flexGrow={1} padding={1}>
         <Outlet />
       </box>
 
-      {/* Footer navigation */}
       <box
         flexDirection="row"
         justifyContent="center"
@@ -74,32 +68,8 @@ function RootLayout() {
         borderStyle="single"
         border={["top"]}
       >
-        <text
-          attributes={
-            currentPath === "/"
-              ? TextAttributes.BOLD | TextAttributes.UNDERLINE
-              : TextAttributes.NONE
-          }
-        >
+        <text attributes={currentPath === "/" ? TextAttributes.BOLD : TextAttributes.NONE}>
           [1] Home
-        </text>
-        <text
-          attributes={
-            currentPath === "/about"
-              ? TextAttributes.BOLD | TextAttributes.UNDERLINE
-              : TextAttributes.NONE
-          }
-        >
-          [2] About
-        </text>
-        <text
-          attributes={
-            currentPath === "/settings"
-              ? TextAttributes.BOLD | TextAttributes.UNDERLINE
-              : TextAttributes.NONE
-          }
-        >
-          [3] Settings
         </text>
         <text attributes={TextAttributes.DIM}>[q] Quit</text>
       </box>
